@@ -196,19 +196,29 @@
     .price-panel.active { display: block; }
     .price-row {
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      padding: 20px 0; border-bottom: 1px dashed var(--border-subtle);
+      padding: 18px 8px; border-bottom: 1px dashed var(--border-subtle);
+      cursor: pointer; border-radius: 12px; transition: var(--transition);
     }
+    .price-row:hover { background: rgba(248, 235, 234, 0.35); }
+    .price-row.selected { background: rgba(248, 235, 234, 0.65); }
     .price-row:last-child { border-bottom: none; }
-    .price-info h4 { font-size: 16px; font-weight: 600; color: var(--plum); margin-bottom: 4px; }
-    .price-info p { font-size: 13.5px; color: var(--text-muted); }
+    .price-check-wrap { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .price-checkbox {
+      width: 22px; height: 22px; accent-color: var(--plum);
+      cursor: pointer; flex-shrink: 0;
+    }
+    .price-info h4 { font-size: 16px; font-weight: 600; color: var(--plum); margin-bottom: 0; }
     .price-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
     .price-val { font-family: var(--font-serif); font-size: 24px; font-weight: 700; color: var(--rose); white-space: nowrap; }
-    .price-btn {
-      padding: 8px 16px; border-radius: var(--radius-pill);
-      border: 1px solid var(--border-rose); background: var(--bg-blush);
-      color: var(--plum); font-size: 13px; font-weight: 600; cursor: pointer; transition: var(--transition);
+    .price-summary-bar {
+      max-width: 860px; margin: 18px auto 0;
+      background: var(--bg-surface); border: 1px solid var(--border-rose);
+      border-radius: 18px; padding: 16px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      box-shadow: 0 10px 26px rgba(74, 53, 54, 0.06);
     }
-    .price-btn:hover { background: var(--plum); color: #ffffff; border-color: var(--plum); }
+    .price-summary-text { font-size: 14.5px; color: var(--plum); font-weight: 600; }
+    .price-summary-text span { color: var(--rose); font-weight: 700; }
     .price-note { text-align: center; margin-top: 18px; font-size: 13px; color: var(--text-muted); }
 
     /* ADVANTAGES */
@@ -449,87 +459,76 @@
         </div>
 
         <div class="price-panel active" id="tab-all">
-          <div class="price-row">
-            <div class="price-info">
-              <h4>Наращивание ресниц</h4>
+          <label class="price-row">
+            <div class="price-check-wrap">
+              <input type="checkbox" class="price-checkbox" data-service="Наращивание ресниц" data-price="9000">
+              <div class="price-info"><h4>Наращивание ресниц</h4></div>
             </div>
-            <div class="price-right">
-              <span class="price-val">9 000 ₸</span>
-              <button type="button" class="price-btn" onclick="openBooking('Наращивание ресниц')">Выбрать</button>
+            <div class="price-right"><span class="price-val">9 000 ₸</span></div>
+          </label>
+          <label class="price-row">
+            <div class="price-check-wrap">
+              <input type="checkbox" class="price-checkbox" data-service="Ламинирование ресниц" data-price="5000">
+              <div class="price-info"><h4>Ламинирование ресниц</h4></div>
             </div>
-          </div>
-          <div class="price-row">
-            <div class="price-info">
-              <h4>Ламинирование ресниц</h4>
+            <div class="price-right"><span class="price-val">5 000 ₸</span></div>
+          </label>
+          <label class="price-row">
+            <div class="price-check-wrap">
+              <input type="checkbox" class="price-checkbox" data-service="Ламинирование бровей" data-price="5000">
+              <div class="price-info"><h4>Ламинирование бровей</h4></div>
             </div>
-            <div class="price-right">
-              <span class="price-val">5 000 ₸</span>
-              <button type="button" class="price-btn" onclick="openBooking('Ламинирование ресниц')">Выбрать</button>
+            <div class="price-right"><span class="price-val">5 000 ₸</span></div>
+          </label>
+          <label class="price-row">
+            <div class="price-check-wrap">
+              <input type="checkbox" class="price-checkbox" data-service="Окрашивание бровей" data-price="2000">
+              <div class="price-info"><h4>Окрашивание бровей</h4></div>
             </div>
-          </div>
-          <div class="price-row">
-            <div class="price-info">
-              <h4>Ламинирование бровей</h4>
-            </div>
-            <div class="price-right">
-              <span class="price-val">5 000 ₸</span>
-              <button type="button" class="price-btn" onclick="openBooking('Ламинирование бровей')">Выбрать</button>
-            </div>
-          </div>
-          <div class="price-row">
-            <div class="price-info">
-              <h4>Окрашивание бровей</h4>
-            </div>
-            <div class="price-right">
-              <span class="price-val">2 000 ₸</span>
-              <button type="button" class="price-btn" onclick="openBooking('Окрашивание бровей')">Выбрать</button>
-            </div>
-          </div>
+            <div class="price-right"><span class="price-val">2 000 ₸</span></div>
+          </label>
         </div>
 
         <div class="price-panel" id="tab-lashes">
-          <div class="price-row">
-            <div class="price-info">
-              <h4>Наращивание ресниц</h4>
+          <label class="price-row">
+            <div class="price-check-wrap">
+              <input type="checkbox" class="price-checkbox" data-service="Наращивание ресниц" data-price="9000">
+              <div class="price-info"><h4>Наращивание ресниц</h4></div>
             </div>
-            <div class="price-right">
-              <span class="price-val">9 000 ₸</span>
-              <button type="button" class="price-btn" onclick="openBooking('Наращивание ресниц')">Выбрать</button>
+            <div class="price-right"><span class="price-val">9 000 ₸</span></div>
+          </label>
+          <label class="price-row">
+            <div class="price-check-wrap">
+              <input type="checkbox" class="price-checkbox" data-service="Ламинирование ресниц" data-price="5000">
+              <div class="price-info"><h4>Ламинирование ресниц</h4></div>
             </div>
-          </div>
-          <div class="price-row">
-            <div class="price-info">
-              <h4>Ламинирование ресниц</h4>
-            </div>
-            <div class="price-right">
-              <span class="price-val">5 000 ₸</span>
-              <button type="button" class="price-btn" onclick="openBooking('Ламинирование ресниц')">Выбрать</button>
-            </div>
-          </div>
+            <div class="price-right"><span class="price-val">5 000 ₸</span></div>
+          </label>
         </div>
 
         <div class="price-panel" id="tab-brows">
-          <div class="price-row">
-            <div class="price-info">
-              <h4>Ламинирование бровей</h4>
+          <label class="price-row">
+            <div class="price-check-wrap">
+              <input type="checkbox" class="price-checkbox" data-service="Ламинирование бровей" data-price="5000">
+              <div class="price-info"><h4>Ламинирование бровей</h4></div>
             </div>
-            <div class="price-right">
-              <span class="price-val">5 000 ₸</span>
-              <button type="button" class="price-btn" onclick="openBooking('Ламинирование бровей')">Выбрать</button>
+            <div class="price-right"><span class="price-val">5 000 ₸</span></div>
+          </label>
+          <label class="price-row">
+            <div class="price-check-wrap">
+              <input type="checkbox" class="price-checkbox" data-service="Окрашивание бровей" data-price="2000">
+              <div class="price-info"><h4>Окрашивание бровей</h4></div>
             </div>
-          </div>
-          <div class="price-row">
-            <div class="price-info">
-              <h4>Окрашивание бровей</h4>
-            </div>
-            <div class="price-right">
-              <span class="price-val">2 000 ₸</span>
-              <button type="button" class="price-btn" onclick="openBooking('Окрашивание бровей')">Выбрать</button>
-            </div>
-          </div>
+            <div class="price-right"><span class="price-val">2 000 ₸</span></div>
+          </label>
         </div>
 
-        <div style="max-width:860px;margin:18px auto 0;background:var(--bg-blush);border:1px solid var(--border-rose);border-radius:18px;padding:16px 24px;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;font-weight:600;color:var(--plum);">
+        <div class="price-summary-bar">
+          <div class="price-summary-text" id="selectedSummary">Отметьте одну или несколько услуг для записи</div>
+          <button type="button" class="btn btn-rose" style="padding:11px 22px;" onclick="bookSelectedServices()">Записаться на выбранные</button>
+        </div>
+
+        <div style="max-width:860px;margin:14px auto 0;background:var(--bg-blush);border:1px solid var(--border-rose);border-radius:18px;padding:15px 24px;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;font-weight:600;color:var(--plum);">
           <span>🎁</span>
           <span>Коррекция и ботокс в подарок</span>
         </div>
@@ -670,6 +669,47 @@
         document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
       });
     });
+
+    const selectedServices = new Map();
+
+    function syncCheckboxes() {
+      document.querySelectorAll('.price-checkbox').forEach(cb => {
+        const isChecked = selectedServices.has(cb.dataset.service);
+        cb.checked = isChecked;
+        cb.closest('.price-row').classList.toggle('selected', isChecked);
+      });
+      const summary = document.getElementById('selectedSummary');
+      if (selectedServices.size === 0) {
+        summary.innerHTML = 'Отметьте одну или несколько услуг для записи';
+      } else {
+        const names = Array.from(selectedServices.keys()).join(', ');
+        const total = Array.from(selectedServices.values()).reduce((a, b) => a + b, 0);
+        const formatted = total.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸';
+        summary.innerHTML = `Выбрано (${selectedServices.size}): ${names} • <span>${formatted}</span>`;
+      }
+    }
+
+    document.querySelectorAll('.price-checkbox').forEach(cb => {
+      cb.addEventListener('change', () => {
+        if (cb.checked) {
+          selectedServices.set(cb.dataset.service, Number(cb.dataset.price));
+        } else {
+          selectedServices.delete(cb.dataset.service);
+        }
+        syncCheckboxes();
+      });
+    });
+
+    function bookSelectedServices() {
+      if (selectedServices.size === 0) {
+        openBooking('Консультация / запись');
+        return;
+      }
+      const names = Array.from(selectedServices.keys()).join(', ');
+      const total = Array.from(selectedServices.values()).reduce((a, b) => a + b, 0);
+      const formatted = total.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸';
+      openBooking(`${names} (Итого: ${formatted})`);
+    }
 
     function openBooking(service) {
       document.getElementById('serviceSelect').value = service || 'Наращивание ресниц';
